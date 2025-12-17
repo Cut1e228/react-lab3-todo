@@ -1,16 +1,54 @@
-# React + Vite
+# Lab 3: Component Tree. Hooks
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Description
+This project is a simple To-Do List application built with React.
+It demonstrates component composition, state colocation, and data flow
+using props and callback functions.
 
-Currently, two official plugins are available:
+The application allows users to:
+- add new tasks
+- mark tasks as completed
+- delete tasks
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+All state is managed locally without any API or backend.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Component Tree + Data Flow
 
-## Expanding the ESLint configuration
+App
+└── TodoList (state: todos[])
+&nbsp;&nbsp;&nbsp;&nbsp;├── AddTodoForm
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;↑ onAddTodo(newTask)
+&nbsp;&nbsp;&nbsp;&nbsp;└── TodoItem (state: completed)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;props: task, onDelete
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Checkbox → toggles local state
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Delete button → onDelete(id)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## State Colocation
+- `TodoList` manages the list of todos.
+- Each `TodoItem` manages its own completed state.
+- `App` is a composition root and does not store application state.
+
+---
+
+## Data Flow
+- Data is passed **downward** via props.
+- User actions are communicated **upward** via callback functions.
+
+---
+
+## Technologies Used
+- React
+- Vite
+- JavaScript (ES6)
+- CSS
+
+---
+
+## Notes
+- No API requests are used.
+- No external storage is involved.
+- The application uses only local React state.
